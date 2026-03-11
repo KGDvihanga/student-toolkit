@@ -1,68 +1,81 @@
-// ===================== GPA Calculator =====================
-function calculateGPA() {
-    let credits = document.getElementById("credits").value;
-    let grade = document.getElementById("grade").value.toUpperCase();
+// ===================== Safe Student Toolkit JS =====================
 
-    if(credits === "" || grade === "") {
-        alert("Please enter both credits and grade!");
+// Get DOM elements
+const addButton = document.getElementById("addIdeaBtn"); // Add Idea button
+const ideaInput = document.getElementById("ideaInput");   // Input box
+const ideaList = document.getElementById("ideaList");     // UL for ideas
+
+// Load ideas from localStorage
+let ideas = JSON.parse(localStorage.getItem("ideas")) || [];
+renderIdeas();
+
+// ===================== Helper Functions =====================
+
+// Render ideas in UL
+function renderIdeas() {
+    ideaList.innerHTML = "";
+    ideas.forEach((idea, index) => {
+        const li = document.createElement("li");
+        li.textContent = idea; // textContent prevents HTML execution
+        ideaList.appendChild(li);
+    });
+}
+
+// Sanitize input (remove HTML tags)
+function sanitizeInput(str) {
+    const temp = document.createElement("div");
+    temp.textContent = str;
+    return temp.innerHTML;
+}
+
+// ===================== Add Idea =====================
+function addIdea() {
+    let newIdea = ideaInput.value.trim(); // Trim spaces
+
+    // Empty input check
+    if (newIdea === "") {
+        alert("Please enter an idea!");
         return;
     }
 
-    let gradePoint = 0;
-
-    switch(grade) {
-        case "A": gradePoint = 4; break;
-        case "B": gradePoint = 3; break;
-        case "C": gradePoint = 2; break;
-        case "D": gradePoint = 1; break;
-        case "F": gradePoint = 0; break;
-        default:
-            alert("Invalid grade! Use A, B, C, D, F");
-            return;
+    // Max length check
+    if (newIdea.length > 200) {
+        alert("Idea too long! Max 200 characters.");
+        return;
     }
 
-    // GPA = gradePoint (single course example)
-    let gpa = gradePoint;
+    // Sanitize input
+    newIdea = sanitizeInput(newIdea);
 
-    document.getElementById("result").innerHTML = "Your GPA: " + gpa;
+    // Duplicate check (case-insensitive)
+    if (ideas.some(idea => idea.toLowerCase() === newIdea.toLowerCase())) {
+        alert("Duplicate idea! Already exists.");
+        return;
+    }
+
+    // Add idea
+    ideas.push(newIdea);
+
+    // Save to localStorage
+    localStorage.setItem("ideas", JSON.stringify(ideas));
+
+    // Render updated list
+    renderIdeas();
+
+    // Clear input
+    ideaInput.value = "";
 }
 
-// ===================== Pomodoro Study Timer =====================
-let time = 1500; // 25 minutes in seconds
-let timerInterval;
-
-function startTimer() {
-    clearInterval(timerInterval); // prevent multiple timers
-    timerInterval = setInterval(function(){
-        let minutes = Math.floor(time / 60);
-        let seconds = time % 60;
-
-        document.getElementById("timer").innerHTML =
-            minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
-
-        time--;
-
-        if(time < 0){
-            clearInterval(timerInterval);
-            alert("Time's up! Take a break.");
-            time = 1500;
-            document.getElementById("timer").innerHTML = "25:00";
-        }
-    }, 1000);
+// ===================== Debounce for rapid clicks =====================
+let debounceTimeout;
+function handleAddClick() {
+    if (debounceTimeout) return;
+    addIdea();
+    debounceTimeout = setTimeout(() => {
+        debounceTimeout = null;
+    }, 500); // 0.5s delay between clicks
 }
 
-function resetTimer() {
-    clearInterval(timerInterval);
-    time = 1500;
-    document.getElementById("timer").innerHTML = "25:00";
-}
-
-// ===================== Dark Mode Toggle =====================
-const toggle = document.getElementById("darkModeToggle");
-
-toggle.addEventListener("change", function() {
-    document.body.classList.toggle("dark-mode");
-});
-
-
+// ===================== Event Listener =====================
+addButton.addEventListener("click", handleAddClick);
 
