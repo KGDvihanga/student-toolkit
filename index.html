@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Toolkit</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<div class="navbar">
+    <div class="logo">
+        <img src="ucsc-logo.png" alt="UCSC Logo" height="40">
+        <h2>Student Toolkit</h2>
+    </div>
+
+    <div class="menu">
+        <a href="#">GPA Calculator</a>
+        <a href="#">Study Timer</a>
+
+        <!-- Dark Mode Toggle with Text -->
+        <label class="dark-mode-label">
+          Dark Mode
+          <input type="checkbox" id="darkModeToggle">
+          <span class="slider"></span>
+        </label>
+    </div>
+</div>
+
+<!-- Main Layout -->
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3>Upcoming Events</h3>
+        <ul>
+            <li>Assignment Due</li>
+            <li>Coding Session</li>
+            <li>Exam Week</li>
+        </ul>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content">
+
+<h1>GPA Calculator</h1>
+<p>Enter your course details:</p>
+
+<label>Credits:</label>
+<input type="number" id="credits" placeholder="e.g., 3">
+
+<label>Grade (A,B,C,D,F):</label>
+<input type="text" id="grade" placeholder="e.g., A">
+
+<br>
+<button onclick="calculateGPA()">Calculate GPA</button>
+<h2 id="result"></h2>
+
+<hr><br>
+
+<h1>Study Timer</h1>
+<h2 id="timer">25:00</h2>
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
+
+</div>
+
+</div> <!-- container -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
